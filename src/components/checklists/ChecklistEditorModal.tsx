@@ -9,6 +9,7 @@ import {
   ScrollView,
   Platform,
   Alert,
+  StatusBar,
 } from 'react-native';
 import {
   X,
@@ -353,7 +354,7 @@ export const ChecklistEditorModal: React.FC<ChecklistEditorModalProps> = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingTop: Platform.OS === 'ios' ? 44 : 20,
+    paddingTop: Platform.OS === 'ios' ? 44 : (StatusBar.currentHeight || 28) + 8,
   },
   header: {
     flexDirection: 'row',

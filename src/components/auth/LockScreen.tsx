@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   Platform,
   Vibration,
+  StatusBar,
 } from 'react-native';
 import { Lock, Fingerprint, Delete, Shield, KeyRound, Check } from 'lucide-react-native';
 import { useThemeStore } from '../../store/useThemeStore';
@@ -250,7 +251,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 24,
     justifyContent: 'space-between',
-    paddingTop: Platform.OS === 'ios' ? 60 : 40,
+    paddingTop: Platform.OS === 'ios' ? 60 : (StatusBar.currentHeight || 28) + 16,
     paddingBottom: Platform.OS === 'ios' ? 40 : 24,
   },
   header: {

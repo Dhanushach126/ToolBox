@@ -10,6 +10,7 @@ import {
   ScrollView,
   Dimensions,
   GestureResponderEvent,
+  StatusBar,
 } from 'react-native';
 import {
   X,
@@ -222,7 +223,7 @@ export const PhotoRedactorModal: React.FC<PhotoRedactorModalProps> = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingTop: Platform.OS === 'ios' ? 44 : 20,
+    paddingTop: Platform.OS === 'ios' ? 44 : (StatusBar.currentHeight || 28) + 8,
     justifyContent: 'space-between',
   },
   header: {

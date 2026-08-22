@@ -9,6 +9,7 @@ import {
   Platform,
   ScrollView,
   Alert,
+  StatusBar,
 } from 'react-native';
 import QRCode from 'react-native-qrcode-svg';
 import {
@@ -271,7 +272,7 @@ export const QRTransferModal: React.FC<QRTransferModalProps> = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingTop: Platform.OS === 'ios' ? 44 : 20,
+    paddingTop: Platform.OS === 'ios' ? 44 : (StatusBar.currentHeight || 28) + 8,
   },
   header: {
     flexDirection: 'row',

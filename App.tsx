@@ -7,12 +7,11 @@ import {
   TouchableOpacity,
   AppState,
   AppStateStatus,
-  SafeAreaView,
   StatusBar,
   Platform,
   ActivityIndicator,
 } from 'react-native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import * as DocumentPicker from 'expo-document-picker';
 import {
   Plus,
@@ -198,7 +197,7 @@ export default function App() {
   if (!isUnlocked || showPinSetupModal) {
     return (
       <SafeAreaProvider>
-        <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top', 'left', 'right']}>
           <StatusBar barStyle={preset === 'light' ? 'dark-content' : 'light-content'} backgroundColor={colors.background} />
           <LockScreen
             mode={showPinSetupModal ? 'setup' : isPinSet ? 'unlock' : 'setup'}
@@ -277,7 +276,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={[styles.root, { backgroundColor: colors.background }]}>
+      <SafeAreaView style={[styles.root, { backgroundColor: colors.background }]} edges={['top', 'left', 'right']}>
         <StatusBar barStyle={preset === 'light' ? 'dark-content' : 'light-content'} backgroundColor={colors.background} />
 
         {/* Privacy Screen Shield when app switcher is active */}

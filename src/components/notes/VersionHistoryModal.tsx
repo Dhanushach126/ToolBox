@@ -8,6 +8,7 @@ import {
   ScrollView,
   Platform,
   Alert,
+  StatusBar,
 } from 'react-native';
 import {
   X,
@@ -183,7 +184,7 @@ export const VersionHistoryModal: React.FC<VersionHistoryModalProps> = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingTop: Platform.OS === 'ios' ? 44 : 20,
+    paddingTop: Platform.OS === 'ios' ? 44 : (StatusBar.currentHeight || 28) + 8,
   },
   header: {
     flexDirection: 'row',
